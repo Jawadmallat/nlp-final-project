@@ -14,7 +14,7 @@ import torch
 from models.advanced import AlignmentModel
 from models.utils import ROOT, load_config, model_size
 from src.explanations import explain_alignment, explain_occlusion
-from src.preprocessing import is_word, make_pair
+from src.preprocessing import has_negation, is_word, make_pair
 from src.training import load_model
 
 MODEL_FOLDER = ROOT / "models" / "weights"
@@ -112,6 +112,10 @@ class SimilarityExplainer:
         text_b, warnings_b = check_text(text_b, "Sentence 2")
         started = time.perf_counter()
         pair = make_pair(text_a, text_b)
+        warnings = warnings_a + warnings_b
+        if has_negation(pair["words_a"]) != has_negation(pair["words_b"]):
+            warnings.append("Only one sentence is negated. The model often gives such pairs a "
+                            "score that is too high.")
         output = self.model.analyze([pair])
         method_function = explain_occlusion if method == "occlusion" else explain_alignment
         effects = method_function(self.model, [pair])[0]
@@ -122,7 +126,7 @@ class SimilarityExplainer:
                                         output["channel_scores"][0].tolist())),
                       effects=effects, links=links, unmatched=unmatched,
                       word_similarity=output["word"].similarity[0].numpy(),
-                      milliseconds=elapsed, warnings=warnings_a + warnings_b)
+                      milliseconds=elapsed, warnings=warnings)
 
     def link_phrases(self, pair: dict[str, Any], similarity: np.ndarray
                      ) -> tuple[list[Link], dict[str, list[list[int]]]]:
@@ -160,6 +164,8 @@ def main() -> None:
     except InvalidInput as error:
         parser.error(str(error))
     print(f"score {result.score:.2f} / 5: {verdict(result.score)}")
+    for warning in result.warnings:
+        print(f"warning: {warning}")
     print("levels: " + ", ".join(f"{k} {v:.2f}" for k, v in result.channels.items()))
     for link in result.links:
         print(f'  match {link.similarity:.2f}: "{result.text("a", link.a)}" <-> '
