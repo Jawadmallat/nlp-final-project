@@ -15,6 +15,7 @@ from typing import Any, Callable
 import numpy as np
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
+from spacy.lang.en.stop_words import STOP_WORDS
 
 from models.advanced import AlignmentModel
 from models.utils import ROOT, get_device, load_config
@@ -151,6 +152,13 @@ def highlight_auc(pair: Pair, explanation: Explanation) -> float | None:
     return float(roc_auc_score(truth, [sign * explanation[side][i] for side, i in places]))
 
 
+def mark_content_words(pairs: list[Pair]) -> list[Explanation]:
+    """Control without any model: 1 for every word that is not a stop word, else 0."""
+    return [(np.array([float(w.lower() not in STOP_WORDS) for w in pair["words_a"]]),
+             np.array([float(w.lower() not in STOP_WORDS) for w in pair["words_b"]]))
+            for pair in pairs]
+
+
 def highlights(config: dict[str, Any]) -> dict[str, Any]:
     """Agreement with e-SNLI highlights, overall and per label, averaged over the seeds."""
     pairs = load_pairs("esnli_test")
@@ -159,13 +167,15 @@ def highlights(config: dict[str, Any]) -> dict[str, Any]:
         for name, explanations in explain_all(model, pairs, config)[0].items():
             collected.setdefault(name, []).append(
                 [highlight_auc(p, e) for p, e in zip(pairs, explanations)])
-    # Attention has no sign, so it is scored as "more attention = highlighted" for both labels.
+    collected["content_words"] = [[highlight_auc(p, e)
+                                   for p, e in zip(pairs, mark_content_words(pairs))]]
+    # These two have no sign, so they are scored as "higher = highlighted" for both labels.
     contradiction = np.array([p["label"] == "contradiction" for p in pairs])
     valid = np.array([value is not None for value in collected[MAIN_METHOD][0]])
     averaged = {name: np.mean(np.array(rows, dtype=float), axis=0)
                 for name, rows in collected.items()}
-    averaged["attention"] = np.where(contradiction, 1 - averaged["attention"],
-                                     averaged["attention"])
+    for name in ("attention", "content_words"):
+        averaged[name] = np.where(contradiction, 1 - averaged[name], averaged[name])
     result: dict[str, Any] = {"pairs": int(valid.sum())}
     for label, mask in (("all", valid), ("entailment", valid & ~contradiction),
                         ("contradiction", valid & contradiction)):
@@ -326,6 +336,14 @@ def alignments(config: dict[str, Any]) -> dict[str, Any]:
                "by_source": {s: float(np.mean([alignment_f1(run[sources == s].sum(0))
                                                for run in runs])) for s in np.unique(sources)}}
         for name, runs in counts.items()}
+    gaps = {level: resampled[level] - resampled[f"untuned_{level}"]
+            for level in ("word", "phrase", "phrase_gold_chunks")}
+    corrected = holm({level: bootstrap_p_value(gap) for level, gap in gaps.items()})
+    details["tuned_minus_untuned"] = {
+        level: {"difference": (details["f1"][level]["mean"]
+                               - details["f1"][f"untuned_{level}"]["mean"]),
+                "ci95": interval(gap), "p_holm": corrected[level]}
+        for level, gap in gaps.items()}
     details["pairs"] = size
     return details
 
