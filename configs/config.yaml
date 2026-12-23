@@ -8,13 +8,13 @@ model:
   plain_encoder: nreimers/MiniLM-L6-H384-uncased               # ablation: no sentence pre-training
   cross_encoder: cross-encoder/stsb-roberta-base               # black-box reference
   max_length: 128
-  temperature: 0.1          # softness of the word and phrase alignments
+  temperature: 0.02         # softness of the word and phrase alignments; tuned on dev
   channels: [word, phrase, sentence]
   learned_weights: true     # learned word importance; false gives uniform weights
 
 training:
   batch_size: 32
-  learning_rate: 2.0e-5
+  learning_rate: 2.0e-5     # tuned on dev; the siamese baseline uses 5.0e-5
   head_learning_rate: 1.0e-2
   weight_decay: 0.01
   epochs: 4
@@ -22,7 +22,7 @@ training:
 
 tuning:                     # searched on the dev split only
   learning_rate: [1.0e-5, 2.0e-5, 5.0e-5]
-  temperature: [0.05, 0.1, 0.2]
+  temperature: [0.02, 0.05, 0.1, 0.2]
 
 evaluation:
   bootstrap_samples: 10000
@@ -30,3 +30,6 @@ evaluation:
   esnli_pairs: 1000
   lime_samples: 256
   deletion_fractions: [0.1, 0.2, 0.3, 0.5]
+
+explanation:
+  phrase_threshold: 0.5     # minimum similarity to link two phrases; tuned on iSTS train
