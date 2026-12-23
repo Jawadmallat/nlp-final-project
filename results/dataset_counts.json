@@ -1,0 +1,36 @@
+{
+  "stsb_train": {
+    "raw": 5749,
+    "kept": 5749
+  },
+  "stsb_dev": {
+    "raw": 1500,
+    "kept": 1500
+  },
+  "stsb_test": {
+    "raw": 1379,
+    "kept": 1379,
+    "overlapping_pairs": 15
+  },
+  "sick_test": {
+    "raw": 4906,
+    "kept": 3695
+  },
+  "paws_test": {
+    "raw": 8000,
+    "kept": 8000
+  },
+  "esnli_test": {
+    "raw": 9824,
+    "kept": 9714,
+    "sampled": 1000
+  },
+  "ists_train": {
+    "raw": 1836,
+    "kept": 135
+  },
+  "ists_test": {
+    "raw": 1094,
+    "kept": 699
+  }
+}
