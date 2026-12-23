@@ -126,6 +126,7 @@ def save_run(name: str, model: Any, details: dict[str, Any]) -> None:
 def run(config: dict[str, Any], only: list[str]) -> None:
     """Train every variant with every seed and store its predictions on all datasets."""
     def wanted(name: str, run_name: str) -> bool:
+        """Return True if this run was requested and is not finished yet."""
         return (not only or name in only) and not (RUNS / f"{run_name}.json").exists()
 
     if any(wanted(name, name) for name in UNTRAINED):
