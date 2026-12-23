@@ -1,0 +1,107 @@
+[
+  {
+    "model": "alignment",
+    "learning_rate": 1e-05,
+    "temperature": 0.02,
+    "best_epoch": 4,
+    "dev_spearman": 0.8935908906979632
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 1e-05,
+    "temperature": 0.05,
+    "best_epoch": 4,
+    "dev_spearman": 0.8931463920747972
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 1e-05,
+    "temperature": 0.1,
+    "best_epoch": 4,
+    "dev_spearman": 0.8920183024240911
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 1e-05,
+    "temperature": 0.2,
+    "best_epoch": 4,
+    "dev_spearman": 0.8896640534684379
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 2e-05,
+    "temperature": 0.02,
+    "best_epoch": 3,
+    "dev_spearman": 0.8953104007814126
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 2e-05,
+    "temperature": 0.05,
+    "best_epoch": 3,
+    "dev_spearman": 0.8949345748992753
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 2e-05,
+    "temperature": 0.1,
+    "best_epoch": 3,
+    "dev_spearman": 0.8940106881406947
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 2e-05,
+    "temperature": 0.2,
+    "best_epoch": 4,
+    "dev_spearman": 0.8921603389023317
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 5e-05,
+    "temperature": 0.02,
+    "best_epoch": 3,
+    "dev_spearman": 0.8946229429171573
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 5e-05,
+    "temperature": 0.05,
+    "best_epoch": 3,
+    "dev_spearman": 0.8944785265418468
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 5e-05,
+    "temperature": 0.1,
+    "best_epoch": 4,
+    "dev_spearman": 0.8937973729516709
+  },
+  {
+    "model": "alignment",
+    "learning_rate": 5e-05,
+    "temperature": 0.2,
+    "best_epoch": 4,
+    "dev_spearman": 0.8927262049517078
+  },
+  {
+    "model": "siamese",
+    "learning_rate": 1e-05,
+    "temperature": null,
+    "best_epoch": 4,
+    "dev_spearman": 0.8937077467681153
+  },
+  {
+    "model": "siamese",
+    "learning_rate": 2e-05,
+    "temperature": null,
+    "best_epoch": 3,
+    "dev_spearman": 0.8947636696730371
+  },
+  {
+    "model": "siamese",
+    "learning_rate": 5e-05,
+    "temperature": null,
+    "best_epoch": 1,
+    "dev_spearman": 0.8957759815665465
+  }
+]
