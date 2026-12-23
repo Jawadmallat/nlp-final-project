@@ -1,0 +1,13 @@
+.git
+.venv
+.claude
+**/__pycache__
+.pytest_cache
+checkpoints
+logs
+data
+notebooks
+tests
+report
+*.pdf
+.DS_Store
