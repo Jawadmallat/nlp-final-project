@@ -9,6 +9,8 @@ Usage:
 import argparse
 import itertools
 import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 from typing import Any
 
@@ -157,6 +159,12 @@ def load_predictions(name: str, dataset: str) -> np.ndarray:
     return np.stack([np.load(path)[dataset] for path in files]).astype(np.float64)
 
 
+def resample(name: str, metric: str, samples: int, seed: int) -> np.ndarray:
+    """Bootstrap one metric of one model on the STS-B test pairs."""
+    return bootstrap_metric(METRICS[metric], load_predictions(name, "stsb_test"),
+                            gold_scores(load_pairs("stsb_test")), samples, seed)
+
+
 def summarize(config: dict[str, Any]) -> None:
     """Compute metrics, bootstrap intervals and paired tests against the main model."""
     samples, seed = config["evaluation"]["bootstrap_samples"], config["seed"]
@@ -168,7 +176,10 @@ def summarize(config: dict[str, Any]) -> None:
             "sick_test": gold_scores(load_pairs("sick_test"))}
     paraphrase = np.array([p["label"] for p in load_pairs("paws_test")])
     summary: dict[str, Any] = {}
-    resampled = {}
+    keys = [(name, metric) for name in names for metric in ("spearman", "pearson")]
+    with ProcessPoolExecutor(max_workers=6) as pool:    # the models are independent
+        resampled = dict(zip(keys, pool.map(resample, *zip(*keys), repeat(samples),
+                                            repeat(seed))))
     for name in names:
         entry: dict[str, Any] = {}
         for data, target in gold.items():
@@ -179,8 +190,6 @@ def summarize(config: dict[str, Any]) -> None:
                            for metric in METRICS}
         predicted = load_predictions(name, "stsb_test")
         for metric in ("spearman", "pearson"):
-            resampled[name, metric] = bootstrap_metric(METRICS[metric], predicted,
-                                                       gold["stsb_test"], samples, seed)
             entry["stsb_test"][metric]["ci95"] = interval(resampled[name, metric])
         entry["stsb_test_without_overlap"] = float(np.mean(
             [METRICS["spearman"](row[clean], gold["stsb_test"][clean]) for row in predicted]))
