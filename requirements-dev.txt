@@ -1,0 +1,8 @@
+# Tests, notebooks and the report
+-r requirements.txt
+pytest==9.2.0
+flake8==7.5.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+typst==0.15.2
