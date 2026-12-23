@@ -32,4 +32,4 @@ evaluation:
   deletion_fractions: [0.1, 0.2, 0.3, 0.5]
 
 explanation:
-  phrase_threshold: 0.5     # minimum similarity to link two phrases; tuned on iSTS train
+  phrase_threshold: 0.3     # minimum similarity to link two phrases; tuned on iSTS train
