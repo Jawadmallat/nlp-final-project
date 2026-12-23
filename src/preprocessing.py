@@ -26,6 +26,8 @@ QUOTES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "
 WORD = re.compile(r"\w+(?:[-'.,]\w+)*|[^\w\s]")
 VERBAL = {"VERB", "AUX", "PART", "ADV"}
 Pair = dict[str, Any]
+NEGATIONS = {"not", "no", "never", "nobody", "nothing", "none", "neither", "nor", "without",
+             "cannot"}
 
 
 def normalize(text: str) -> str:
@@ -42,6 +44,11 @@ def tokenize(text: str) -> list[str]:
 def is_word(token: str) -> bool:
     """Return True unless the token is only punctuation."""
     return any(char.isalnum() for char in token)
+
+
+def has_negation(words: list[str]) -> bool:
+    """Return True if the sentence contains a negation."""
+    return any(w.lower() in NEGATIONS or w.lower().endswith("n't") for w in words)
 
 
 def sentence_key(text: str) -> str:

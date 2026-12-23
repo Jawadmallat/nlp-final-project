@@ -26,19 +26,23 @@ WA = """<sentence id="7" status="">
 
 
 def test_tokenize_separates_punctuation_and_keeps_compounds() -> None:
+    """Punctuation is split off; hyphenated words and numbers stay whole."""
     words = tokenize("A  well-known man’s 3.5 dogs.")
     assert words == ["A", "well-known", "man's", "3.5", "dogs", "."]
 
 
 def test_tokenize_empty_text() -> None:
+    """Empty text has no words."""
     assert tokenize("   ") == []
 
 
 def test_sentence_key_ignores_case_and_punctuation() -> None:
+    """The leakage filter recognizes the same sentence in another spelling."""
     assert sentence_key("A man, running!") == sentence_key("a man running")
 
 
 def test_each_word_is_in_exactly_one_phrase() -> None:
+    """Phrases cover all words without overlap."""
     pair = make_pair("A man with a hard hat is dancing in the street.", "Nobody dances!")
     for side in "ab":
         positions = [i for phrase in pair[f"phrases_{side}"] for i in phrase]
@@ -46,17 +50,20 @@ def test_each_word_is_in_exactly_one_phrase() -> None:
 
 
 def test_phrases_group_noun_chunks_with_their_preposition() -> None:
+    """The phrases of an example sentence are as described."""
     pair = make_pair("A man is dancing in the street.", "x")
     groups = [" ".join(pair["words_a"][i] for i in phrase) for phrase in pair["phrases_a"]]
     assert groups == ["A man", "is dancing", "in the street"]
 
 
 def test_parse_highlights() -> None:
+    """Highlighted words of e-SNLI are mapped to word positions."""
     assert parse_highlights("A *man* is *sleeping.*") == (["A", "man", "is", "sleeping", "."],
                                                           [0, 1, 0, 1, 1])
 
 
 def test_parse_ists(tmp_path: Path) -> None:
+    """An iSTS alignment is read with its word positions and score."""
     path = tmp_path / "STSint.input.demo.wa"
     path.write_text(WA.replace(" :\n", " : \n"), encoding="utf-8")
     pair = parse_ists(path)[0]
@@ -66,7 +73,9 @@ def test_parse_ists(tmp_path: Path) -> None:
 
 
 def test_filter_leakage_removes_shared_sentences() -> None:
+    """A pair that shares one sentence with the training data is dropped."""
     def pair(a: str, b: str) -> dict:
+        """Build a minimal pair from two sentences."""
         return {"words_a": a.split(), "words_b": b.split()}
 
     data = {"stsb_train": [pair("one", "two")], "stsb_dev": [pair("three", "four")],

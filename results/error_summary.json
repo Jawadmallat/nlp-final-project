@@ -1,0 +1,162 @@
+{
+  "split": "stsb_test",
+  "pairs": 1379,
+  "analyzed_errors": 150,
+  "smallest_analyzed_error": 1.4122201601664228,
+  "errors_of_at_least_one_point": 309,
+  "overestimated": 130,
+  "underestimated": 20,
+  "categories": {
+    "negation": {
+      "description": "Overestimated: only one sentence is negated",
+      "count": 10,
+      "share_of_errors": 0.06666666666666667,
+      "mean_error": 2.194,
+      "pairs_in_split": 35,
+      "error_rate": 0.2857142857142857
+    },
+    "number_or_date": {
+      "description": "Overestimated: numbers or dates differ",
+      "count": 33,
+      "share_of_errors": 0.22,
+      "mean_error": 1.6818181818181819,
+      "pairs_in_split": 213,
+      "error_rate": 0.15492957746478872
+    },
+    "reordered": {
+      "description": "Overestimated: same content words, different arrangement",
+      "count": 0,
+      "share_of_errors": 0.0,
+      "mean_error": null,
+      "pairs_in_split": 4,
+      "error_rate": 0.0
+    },
+    "extra_detail": {
+      "description": "Overestimated: one sentence adds information",
+      "count": 8,
+      "share_of_errors": 0.05333333333333334,
+      "mean_error": 2.285,
+      "pairs_in_split": 64,
+      "error_rate": 0.125
+    },
+    "different_action": {
+      "description": "Overestimated: similar sentences, different action",
+      "count": 37,
+      "share_of_errors": 0.24666666666666667,
+      "mean_error": 1.7408108108108107,
+      "pairs_in_split": 263,
+      "error_rate": 0.14068441064638784
+    },
+    "different_entity": {
+      "description": "Overestimated: similar sentences, different person, object or name",
+      "count": 24,
+      "share_of_errors": 0.16,
+      "mean_error": 1.7970833333333334,
+      "pairs_in_split": 224,
+      "error_rate": 0.10714285714285714
+    },
+    "different_attribute": {
+      "description": "Overestimated: similar sentences, different attribute",
+      "count": 4,
+      "share_of_errors": 0.02666666666666667,
+      "mean_error": 1.9125,
+      "pairs_in_split": 22,
+      "error_rate": 0.18181818181818182
+    },
+    "same_topic": {
+      "description": "Overestimated: same topic, different statement",
+      "count": 14,
+      "share_of_errors": 0.09333333333333334,
+      "mean_error": 1.6407142857142856,
+      "pairs_in_split": 126,
+      "error_rate": 0.1111111111111111
+    },
+    "hidden_paraphrase": {
+      "description": "Underestimated: same meaning in different words",
+      "count": 1,
+      "share_of_errors": 0.006666666666666667,
+      "mean_error": -1.56,
+      "pairs_in_split": 60,
+      "error_rate": 0.016666666666666666
+    },
+    "partial_match": {
+      "description": "Underestimated: shared words, but the model saw too many differences",
+      "count": 19,
+      "share_of_errors": 0.12666666666666668,
+      "mean_error": -2.0368421052631582,
+      "pairs_in_split": 368,
+      "error_rate": 0.051630434782608696
+    }
+  },
+  "by_genre": {
+    "main-captions": {
+      "errors": 48,
+      "pairs": 625,
+      "mean_error": 0.37336598090836204
+    },
+    "main-forum": {
+      "errors": 52,
+      "pairs": 254,
+      "mean_error": 0.17763878166519123
+    },
+    "main-news": {
+      "errors": 50,
+      "pairs": 500,
+      "mean_error": 0.4504409142057101
+    }
+  },
+  "mean_error_by_human_score": {
+    "0-1": 0.5762868413752652,
+    "1-2": 0.8237450479923275,
+    "2-3": 0.5709518692949284,
+    "3-4": 0.3983678056294646,
+    "4-5": -0.24911312571644076
+  },
+  "correlation_of_error_with_word_overlap": -0.05778143279609991,
+  "mean_seed_disagreement": 0.044237568310984514,
+  "negation": {
+    "probe_sentences": 268,
+    "probe_score_identical": 4.7467007958770395,
+    "probe_score_negated": 4.307099097033046,
+    "test_pairs": 53,
+    "negation_word_lowers_score": 1.0,
+    "negation_word_is_lowest": 0.42138364779874216
+  },
+  "examples": {
+    "never": {
+      "id": "stsb-test-841",
+      "human": 1.0,
+      "predicted": 3.66
+    },
+    "lower": {
+      "id": "stsb-test-1182",
+      "human": 1.6,
+      "predicted": 3.87
+    },
+    "rejects": {
+      "id": "stsb-test-1301",
+      "human": 2.8,
+      "predicted": 4.22
+    },
+    "ghana": {
+      "id": "stsb-test-1345",
+      "human": 1.4,
+      "predicted": 4.08
+    },
+    "sauce": {
+      "id": "stsb-test-762",
+      "human": 0.0,
+      "predicted": 2.06
+    },
+    "experiment": {
+      "id": "stsb-test-870",
+      "human": 5.0,
+      "predicted": 1.59
+    },
+    "taste": {
+      "id": "stsb-test-745",
+      "human": 5.0,
+      "predicted": 2.9
+    }
+  }
+}
