@@ -22,6 +22,7 @@ def model() -> AlignmentModel:
 
 
 def test_remove_words_keeps_phrases_consistent() -> None:
+    """Phrases still point at the right words after a deletion."""
     shorter = remove_words(PAIRS[0], {0, 2, 3}, set())
     assert shorter["words_a"] == ["man", "a", "guitar", "."]
     assert shorter["phrases_a"] == [[0], [1, 2]]
@@ -30,6 +31,7 @@ def test_remove_words_keeps_phrases_consistent() -> None:
 
 def test_every_method_gives_one_value_per_word_and_zero_for_punctuation(
         model: AlignmentModel) -> None:
+    """All five methods share the same output format."""
     results = [explain_alignment(model, PAIRS), explain_occlusion(model, PAIRS),
                explain_lime(model, PAIRS, samples=32), explain_attention(model, PAIRS),
                explain_random(PAIRS)]
@@ -69,11 +71,13 @@ def test_alignment_effect_is_the_derivative_of_the_channel(model: AlignmentModel
 
 
 def test_phrase_effects_sum_to_zero_per_sentence(model: AlignmentModel) -> None:
+    """Effects are measured against the average match, so they cancel out."""
     for sides in explain_alignment(model, PAIRS, ("phrase",)):
         assert all(abs(values.sum()) < 1e-5 for values in sides)
 
 
 def test_occlusion_is_the_score_drop_without_the_word(model: AlignmentModel) -> None:
+    """Occlusion equals the difference of two real model scores."""
     pair = PAIRS[0]
     values = explain_occlusion(model, [pair])[0]
     drop = model.predict([pair])[0] - model.predict([remove_words(pair, set(), {5})])[0]
