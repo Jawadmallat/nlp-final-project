@@ -201,6 +201,11 @@ def summarize(config: dict[str, Any]) -> None:
                                - summary[MAIN]["stsb_test"][metric]["mean"]),
                 "ci95": interval(gap), "p_holm": corrected[name]}
     write_json(RESULTS / "similarity.json", summary)
+    trials = [read_json(path) for path in sorted((RESULTS / "tuning").glob("*.json"))]
+    write_json(RESULTS / "tuning_summary.json", [
+        {"model": t["model"], "learning_rate": t["learning_rate"], "temperature": t["temperature"],
+         "best_epoch": t["best"]["epoch"], "dev_spearman": t["best"]["spearman"]}
+        for t in trials])
     for name, entry in summary.items():
         versus = entry.get(f"spearman_vs_{MAIN}", {})
         print(f"{name:16s} rho={entry['stsb_test']['spearman']['mean']:.4f} "
