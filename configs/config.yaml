@@ -1,0 +1,32 @@
+# Single source of truth for every experiment. Paths are relative to the repository root.
+seed: 42                    # data sampling, and the seed of the released demo model
+seeds: [42, 43, 44]         # training seeds used for the reported results
+
+model:
+  encoder: sentence-transformers/all-MiniLM-L6-v2
+  large_encoder: sentence-transformers/all-mpnet-base-v2       # size comparison
+  plain_encoder: nreimers/MiniLM-L6-H384-uncased               # ablation: no sentence pre-training
+  cross_encoder: cross-encoder/stsb-roberta-base               # black-box reference
+  max_length: 128
+  temperature: 0.1          # softness of the word and phrase alignments
+  channels: [word, phrase, sentence]
+  learned_weights: true     # learned word importance; false gives uniform weights
+
+training:
+  batch_size: 32
+  learning_rate: 2.0e-5
+  head_learning_rate: 1.0e-2
+  weight_decay: 0.01
+  epochs: 4
+  warmup_fraction: 0.1
+
+tuning:                     # searched on the dev split only
+  learning_rate: [1.0e-5, 2.0e-5, 5.0e-5]
+  temperature: [0.05, 0.1, 0.2]
+
+evaluation:
+  bootstrap_samples: 10000
+  faithfulness_pairs: 300
+  esnli_pairs: 1000
+  lime_samples: 256
+  deletion_fractions: [0.1, 0.2, 0.3, 0.5]
