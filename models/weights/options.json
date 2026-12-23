@@ -1,0 +1,11 @@
+{
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_length": 128,
+  "temperature": 0.02,
+  "channels": [
+    "word",
+    "phrase",
+    "sentence"
+  ],
+  "learned_weights": true
+}
