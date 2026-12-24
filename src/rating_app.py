@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.stats import friedmanchisquare
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))    # Streamlit starts this file from outside the package
@@ -60,6 +61,10 @@ def summarize() -> dict[str, Any]:
                "methods": {method: {"n": len(values), "mean": float(np.mean(values)),
                                     "std": float(np.std(values))}
                            for method, values in grouped.items() if values}}
+    if len(answers) == summary["items"]:    # Friedman test: same pairs for every method
+        pairs = sorted({item.rsplit("|", 1)[0] for item in answers})
+        ratings = [[answers[f"{pair}|{method}"] for pair in pairs] for method in METHODS]
+        summary["friedman_p"] = float(friedmanchisquare(*ratings).pvalue)
     SUMMARY.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
