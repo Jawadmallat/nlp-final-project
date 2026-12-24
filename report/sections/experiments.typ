@@ -134,5 +134,5 @@ Phrases agree best with people (F1 #fixed(ali.f1.phrase.mean) against #fixed(ali
 Fine-tuning on STS-B made the alignments slightly worse. For phrases, F1 changed by #signed(ali.tuned_minus_untuned.phrase.difference) (#ptext(ali.tuned_minus_untuned.phrase.p_holm)). Training on sentence scores alone gives the model no reason to align words the way people do.
 
 #if rating.rated > 0 [
-  *Human rating.* I rated #rating.rated explanations of ten test pairs without knowing the method, on a scale from 1 (makes no sense) to 5 (fully convincing): #rating.methods.pairs().map(((name, r)) => [#name #fixed(r.mean, digits: 1)]).join([, ]). I am a single rater and the author of the system, so this is an impression and not evidence.
+  *Human rating.* I rated #rating.rated explanations of ten test pairs without knowing the method, on a scale from 1 (makes no sense) to 5 (fully convincing): #rating.methods.pairs().map(((name, r)) => [#(if name == "lime" { "LIME" } else { name }) #fixed(r.mean, digits: 1)]).join([, ]). #if "friedman_p" in rating [The differences are not clearly larger than chance (Friedman test, $p = #fixed(rating.friedman_p, digits: 2)$). ]I am a single rater and the author of the system, so this is an impression and not evidence.
 ]
